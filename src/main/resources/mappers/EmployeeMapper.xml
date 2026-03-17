@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 把接口方法和 SQL 绑定起来 -->
+<!-- 1.绑定接口（namespace 必须等于接口的全限定类名）-->
+<mapper namespace="com.study.java.mapper.EmployeeMapper">
+    <!--    查询使用 select标签
+            id = 等于接口方法名
+            resultType = 返回值类型
+            标签内编写SQL语句
+     -->
+    <select id="selectEmployee" resultType="com.study.java.pojo.Employee">
+        <!-- #{empId} 对应接口参数：Employee selectEmployee(Integer empId); -->
+        select emp_id empId,emp_name empName, emp_salary empSalary from
+        t_emp where emp_id = #{empId}
+    </select>
+</mapper>
