@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
+import java.util.Map;
 
 public class MyBatisTest {
     @Test
@@ -24,8 +26,11 @@ public class MyBatisTest {
         // 3.根据EmployeeMapper接口的Class对象获取Mapper接口类型的对象(动态代理技术)
         EmployeeMapper employeeMapper = session.getMapper(EmployeeMapper.class);
         // 4. 调用代理类方法既可以触发对应的SQL语句
-        Employee employee = employeeMapper.selectEmployee(1);
-        System.out.println("employee = " + employee);
+        Employee employee = new Employee();
+        employee.setEmpSalary(888.8);
+        employee.setEmpName("二狗子");
+        int rows = employeeMapper.insertEmployee(employee);
+        System.out.println("rows = " + rows);
         // 4.关闭SqlSession
         session.commit(); //提交事务 [DQL不需要,其他需要]
         session.close(); //关闭会话

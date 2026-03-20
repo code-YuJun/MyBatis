@@ -2,17 +2,59 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<!-- 把接口方法和 SQL 绑定起来 -->
-<!-- 1.绑定接口（namespace 必须等于接口的全限定类名）-->
 <mapper namespace="com.study.java.mapper.EmployeeMapper">
-    <!--    查询使用 select标签
-            id = 等于接口方法名
-            resultType = 返回值类型
-            标签内编写SQL语句
-     -->
+    <!--  输入  -->
+    <!-- 单个简单类型 -->
     <select id="selectEmployee" resultType="com.study.java.pojo.Employee">
-        <!-- #{empId} 对应接口参数：Employee selectEmployee(Integer empId); -->
         select emp_id empId,emp_name empName, emp_salary empSalary from
         t_emp where emp_id = #{empId}
     </select>
+    <!--  多个简单类型，参数是：注解指定的 @Param 注解  -->
+    <select id="queryByNameAndSalary" resultType="com.study.java.pojo.Employee">
+        select emp_id empId,emp_name empName, emp_salary empSalary
+        from t_emp where emp_name = #{a} and emp_salary = #{b}
+    </select>
+    <!--  Map 类型，参数 key = map的key即可  -->
+    <insert id="insertEmpMap">
+        insert into t_emp(emp_name,emp_salary) values (#{name}, #{salary})
+    </insert>
+
+    <!--  返回值类型  -->
+    <!--  返回单个简单类型：类的全限定富豪 / 别名简称  -->
+    <!--  基本数据类型int double ->_int _double-->
+    <!--  包装数据类型Integer Double->intinteger double-->
+    <!--  集合容器类型Map List HashMap->小写即可 map list hashmap-->
+    <select id="queryNameById" resultType="java.lang.String">
+        select emp_name from t_emp where emp_id = #{id}
+    </select>
+    <!--  给自己的类定义别名  -->
+    <select id="queryById" resultType="employee">
+        select emp_id empId,emp_name empName, emp_salary empSalary from
+        t_emp where emp_id = #{empId}
+    </select>
+
+    <!--  employeeMap = {部门平均工资=548.253333333, 员工姓名=andy, 员工工资=777.77} -->
+    <select id="selectEmpNameAndMaxSalary" resultType="map">
+            SELECT
+            emp_name 员工姓名,
+            emp_salary 员工工资,
+            (SELECT AVG(emp_salary) FROM t_emp) 部门平均工资
+            FROM t_emp WHERE emp_salary=(
+            SELECT MAX(emp_salary) FROM t_emp
+            )
+    </select>
+
+    <!--  返回集合类型，resultType 不需要指定集合类型，只需要指定泛型即可  -->
+    <select id="selectAll" resultType="employee">
+        select * from t_emp
+    </select>
+
+    <!--  自增长主键回显  -->
+    <!--  useGeneratedKeys=”true”想要数据库自动增强的主键值-->
+    <!--  keyColumn="empid”主键列的值-->
+    <!--  keyProperty="empId”接收主键列值的属性-->
+    <insert id="insertEmployee" useGeneratedKeys="true" keyColumn="emp_id" keyProperty="empId">
+        insert into t_emp(emp_name,emp_salary) values (#{empName},#{empSalary})
+    </insert>
+
 </mapper>
