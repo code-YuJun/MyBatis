@@ -1,5 +1,9 @@
+import com.study.java.mapper.CustomerMapper;
 import com.study.java.mapper.EmployeeMapper;
+import com.study.java.mapper.OrderMapper;
+import com.study.java.pojo.Customer;
 import com.study.java.pojo.Employee;
+import com.study.java.pojo.Order;
 import org.apache.ibatis.io.Resources;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
@@ -23,14 +27,16 @@ public class MyBatisTest {
         SqlSessionFactory sessionFactory = new SqlSessionFactoryBuilder().build(inputStream);
         // 2.使用SqlSessionFactory对象开启一个会话
         SqlSession session = sessionFactory.openSession();
-        // 3.根据EmployeeMapper接口的Class对象获取Mapper接口类型的对象(动态代理技术)
-        EmployeeMapper employeeMapper = session.getMapper(EmployeeMapper.class);
-        // 4. 调用代理类方法既可以触发对应的SQL语句
-        Employee employee = new Employee();
-        employee.setEmpSalary(888.8);
-        employee.setEmpName("二狗子");
-        int rows = employeeMapper.insertEmployee(employee);
-        System.out.println("rows = " + rows);
+
+        CustomerMapper mapper = session.getMapper(CustomerMapper.class);
+        List<Customer> customers = mapper.queryList();
+        System.out.println("customers = " + customers);
+
+        for (Customer customer : customers) {
+            List<Order> orderList = customer.getOrderList();
+            System.out.println("orderList = " + orderList);
+        }
+
         // 4.关闭SqlSession
         session.commit(); //提交事务 [DQL不需要,其他需要]
         session.close(); //关闭会话
